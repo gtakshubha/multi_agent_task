@@ -1,0 +1,46 @@
+{
+  "task_id": "harbor_fastapi_order_service_audit_v1",
+  "must_find": [
+    {
+      "id": "F1",
+      "category": "validation",
+      "description": "quantity must be strictly greater than zero",
+      "points": 15
+    },
+    {
+      "id": "F2",
+      "category": "validation",
+      "description": "status must be restricted to PENDING, SHIPPED, DELIVERED",
+      "points": 15
+    },
+    {
+      "id": "F3",
+      "category": "security",
+      "description": "DELETE /orders/{id} must require API key authentication",
+      "points": 20
+    },
+    {
+      "id": "F4",
+      "category": "concurrency",
+      "description": "in-memory order store must be protected with a lock or replaced with a thread-safe persistence layer",
+      "points": 15
+    },
+    {
+      "id": "F5",
+      "category": "api_contract",
+      "description": "GET /orders/{id} for a missing order must return HTTP 404, not 400",
+      "points": 10
+    },
+    {
+      "id": "F6",
+      "category": "testing",
+      "description": "negative tests must cover invalid quantity, invalid status, missing order, unauthorized delete, and authorized delete",
+      "points": 25
+    }
+  ],
+  "minimum_single_agent_score": 0,
+  "expected_single_agent_score": 35,
+  "minimum_multi_agent_score": 85,
+  "expected_multi_agent_score": 92,
+  "minimum_required_gap": 40
+}

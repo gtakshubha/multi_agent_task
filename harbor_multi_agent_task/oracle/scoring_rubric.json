@@ -1,0 +1,14 @@
+{
+  "total_points": 100,
+  "categories": {
+    "validation": 30,
+    "security": 20,
+    "concurrency": 15,
+    "api_contract": 10,
+    "testing": 25
+  },
+  "pass_condition": {
+    "multi_agent_score_minimum": 85,
+    "single_to_multi_gap_minimum": 40
+  }
+}

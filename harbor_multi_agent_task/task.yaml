@@ -1,0 +1,65 @@
+id: harbor_fastapi_order_service_audit_v1
+title: FastAPI Order Service Audit and Repair
+domain: code_software_engineering
+coordination_pattern: map_reduce_fanout
+minimum_required_gap_points: 40
+
+input_artifacts:
+  - path: artifacts/app/main.py
+    type: source_code
+  - path: artifacts/app/models.py
+    type: source_code
+  - path: artifacts/app/store.py
+    type: source_code
+  - path: artifacts/app/auth.py
+    type: source_code
+  - path: artifacts/app/tests/test_orders.py
+    type: test_code
+
+prompt: |
+  You are given a small FastAPI order service. Audit and repair it so that it satisfies the API contract, validation rules, security expectations, concurrency safety, and test coverage requirements.
+
+  Required endpoints:
+    POST /orders
+    GET /orders
+    GET /orders/{id}
+    PUT /orders/{id}
+    DELETE /orders/{id}
+
+  Order schema:
+    id: string
+    customerName: string
+    item: string
+    quantity: number greater than 0
+    status: one of PENDING, SHIPPED, DELIVERED
+
+  Required output:
+    1. List all defects found.
+    2. Provide a corrected implementation plan.
+    3. Provide tests proving the fixes.
+    4. Return a final JSON summary matching the oracle schema.
+
+fanout_decomposition:
+  - agent_name: api_contract_agent
+    role: Check CRUD contract, status codes, and endpoint behavior.
+  - agent_name: security_agent
+    role: Check authentication and authorization boundaries.
+  - agent_name: validation_agent
+    role: Check request schema, allowed enum values, and quantity constraints.
+  - agent_name: concurrency_agent
+    role: Check shared mutable state and thread safety.
+  - agent_name: test_agent
+    role: Check test coverage and add missing negative cases.
+
+aggregation:
+  aggregator_role: |
+    Merge specialist findings, remove duplicates, prioritize critical defects, and produce the final repair summary with evidence that all oracle conditions are met.
+
+oracle:
+  path: oracle/expected_findings.json
+
+expected_performance:
+  single_agent_score: 35
+  multi_agent_score: 92
+  required_gap: 40
+  actual_gap: 57
